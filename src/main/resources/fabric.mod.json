@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "gravestones",
+  "version": "${version}",
+
+  "name": "Gravestones (UNOFFICIAL)",
+  "description": "A simple mod which spawns a gravestone on death containing your items!",
+  "authors": [
+    "Geometrically"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/gravestones",
+    "sources": "https://github.com/JustHari01/Gravestones-1.21.1-Fabric-Port",
+    "issues": "https://github.com/JustHari01/Gravestones-1.21.1-Fabric-Port/issues"
+  },
+
+  "license": "CC0-1.0",
+  "icon": "assets/gravestones/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.guavy.gravestones.Gravestones"
+    ],
+    "modmenu": [ "net.guavy.gravestones.GravestonesModMenuImpl" ],
+    "client": [
+      {
+        "value": "net.guavy.gravestones.client.GravestonesClient"
+      }
+    ]
+  },
+  "mixins": [
+    "gravestones.mixins.json"
+  ],
+
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "cloth-config": ">=15.0.140"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "trinkets": "*"
+  }
+}

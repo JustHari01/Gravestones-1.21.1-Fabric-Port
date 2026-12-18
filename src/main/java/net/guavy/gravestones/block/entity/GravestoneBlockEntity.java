@@ -76,9 +76,10 @@ public class GravestoneBlockEntity extends BlockEntity {
     protected void readNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registries) {
         super.readNbt(tag, registries);
 
-        this.items = DefaultedList.ofSize(tag.getInt("ItemCount"), ItemStack.EMPTY);
-
-        Inventories.readNbt(tag.getCompound("Items"), this.items, registries);
+        if (tag.contains("ItemCount")) {
+            this.items = DefaultedList.ofSize(tag.getInt("ItemCount"), ItemStack.EMPTY);
+            Inventories.readNbt(tag.getCompound("Items"), this.items, registries);
+        }
 
         this.xp = tag.getInt("XP");
 
@@ -108,12 +109,17 @@ public class GravestoneBlockEntity extends BlockEntity {
     @Nullable
     @Override
     public Packet<ClientPlayPacketListener> toUpdatePacket() {
-        return BlockEntityUpdateS2CPacket.create(this);
+        return BlockEntityUpdateS2CPacket.create(this, (entity, registries) -> toInitialChunkDataNbt(registries));
     }
 
     @Override
     public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registries) {
-        return createNbt(registries);
+        NbtCompound display = new NbtCompound();
+        if (graveOwner != null)
+            ProfileComponent.CODEC.encodeStart(NbtOps.INSTANCE, new ProfileComponent(graveOwner)).result().ifPresent(value -> display.put("GraveOwner", value));
+        if (customName != null && !customName.isEmpty())
+            display.putString("CustomName", customName);
+        return display;
     }
     /*
     @Override

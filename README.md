@@ -15,7 +15,7 @@ Install on the server and clients. The port retains the original mod ID and asse
 
 ## Verification
 
-The release JAR loaded on an isolated dedicated server. A local test player died with seven diamonds and experience, then broke the grave and recovered the diamonds and a portion of the experience. Client rendering, multiplayer permissions, and optional integrations still need testing.
+The release JAR loaded on an isolated dedicated server. A local test player died with seven diamonds and experience, then broke the grave and recovered the diamonds and a portion of the experience. Grave inventories remain server-side during block updates. Client rendering, multiplayer permissions, and optional integrations still need testing.
 
 ## Credits and license
 
